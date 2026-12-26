@@ -1,0 +1,16 @@
+{
+  "name": "Vikash Traders",
+  "short_name": "Vikash Traders",
+  "description": "Shop Smart... Live Better... Local shopping catalog, Saman Ki Parchi, WhatsApp ordering, and Q&A.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1F4D",
+  "theme_color": "#0B1F4D",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1F4D" />
+  <title>Vikash Traders — Shop Smart... Live Better...</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- First-Launch Language Picker -->
+  <div id="language-overlay" class="lang-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lang-card">
+      <img src="./assets/logo.png" alt="Vikash Traders" style="width:76px;height:76px;border-radius:16px;margin:0 auto 12px;border:2px solid #C8102E;object-fit:cover;background:#fff;" />
+      <h1 style="margin:0 0 6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.55rem;color:#0B1F4D;">Vikash Traders</h1>
+      <p style="margin:0 0 18px;font-size:0.9rem;color:#5C677D;">Choose Your Language / अपनी भाषा चुनें</p>
+      <button type="button" class="lang-option" data-pick-lang="en">
+        <div>
+          <div style="font-weight:800;font-size:1.1rem;">English</div>
+          <div style="font-size:0.8rem;color:#5C677D;">Continue in English</div>
+        </div>
+        <span class="lang-check" style="font-size:1.3rem;">○</span>
+      </button>
+      <button type="button" class="lang-option" data-pick-lang="hi">
+        <div>
+          <div style="font-weight:800;font-size:1.1rem;">हिंदी</div>
+          <div style="font-size:0.8rem;color:#5C677D;">हिंदी में जारी रखें</div>
+        </div>
+        <span class="lang-check" style="font-size:1.3rem;">○</span>
+      </button>
+      <button type="button" id="confirm-lang-btn" class="btn btn-primary" style="width:100%;min-height:48px;margin-top:8px;font-size:1rem;">
+        Continue →
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-mark" id="brand-home-btn" role="button" tabindex="0">
+          <img id="header-logo" class="brand-logo" src="./assets/logo.png" alt="Vikash Traders logo" />
+          <div class="brand-text">
+            <div id="header-shop-name" class="brand-name">Vikash Traders</div>
+            <div id="header-shop-address" class="brand-sub">Shop Smart... Live Better...</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-pill active" data-tab="home" data-i18n="navHome">Home</button>
+          <button type="button" class="nav-pill" data-tab="list" data-i18n="navList">Make List</button>
+          <button type="button" class="nav-pill" data-tab="cart">
+            <span data-i18n="navCart">Cart</span>
+            <span id="desktop-cart-count" style="display:none;background:#FFC200;color:#523900;padding:1px 7px;border-radius:999px;font-size:0.75rem;font-weight:800;">0</span>
+          </button>
+          <button type="button" class="nav-pill" data-tab="settings" data-i18n="navSettings">Settings</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="quick-lang-btn" title="Switch language">हि/EN</button>
+          <button type="button" class="icon-btn" id="header-list-btn" title="Make List">
+            <span>🧾</span>
+            <span id="header-list-badge" class="badge gold hidden">0</span>
+          </button>
+          <button type="button" class="icon-btn" id="header-cart-btn" title="Cart">
+            <span>🛒</span>
+            <span id="header-cart-badge" class="badge hidden">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap" id="header-search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search-input" class="search-input" type="search" placeholder="Search products, brands, items…" autocomplete="off" />
+        <button id="search-clear-btn" class="search-clear hidden" type="button" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div id="notice-banner" class="notice-banner hidden">
+        <div class="notice-icon">📢</div>
+        <div class="flex-1">
+          <div id="notice-title" class="notice-title"></div>
+          <div id="notice-msg" class="notice-msg"></div>
+        </div>
+      </div>
+
+      <div class="hero-banner-card">
+        <img id="hero-banner-img" class="hero-banner-img" src="./assets/banner.png" alt="Vikash Traders Banner" />
+      </div>
+
+      <div id="home-qa-card" class="qa-banner-card" role="button" tabindex="0">
+        <div class="qa-icon-circle">💬</div>
+        <div class="qa-banner-text">
+          <div id="home-qa-title" class="qa-banner-title">Ask the Shopkeeper (0)</div>
+          <div id="home-qa-sub" class="qa-banner-sub">Ask about timings, delivery, or any item &amp; read replies</div>
+        </div>
+        <span id="home-qa-btn" class="btn btn-primary btn-sm">Ask Q&amp;A</span>
+      </div>
+
+      <div id="category-chips" class="chips-row"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 id="catalog-title" class="section-title">Shop Catalog</h2>
+          <div id="catalog-count" class="section-sub">0 items available</div>
+        </div>
+        <button type="button" id="home-refresh-btn" class="btn btn-outline btn-sm">⟳ <span data-i18n="refresh">Refresh</span></button>
+      </div>
+
+      <div id="catalog-content"></div>
+    </section>
+
+    <!-- MAKE LIST (SAMAN KI PARCHI) VIEW -->
+    <section id="view-list" class="hidden"></section>
+
+    <!-- CART VIEW -->
+    <section id="view-cart" class="hidden"></section>
+
+    <!-- SETTINGS & ADMIN VIEW -->
+    <section id="view-settings" class="hidden"></section>
+
+    <footer class="site-footer" id="site-footer">Vikash Traders • Shop Smart... Live Better...</footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Bottom navigation">
+    <button type="button" class="mob-nav-btn active" data-tab="home">
+      <span class="ico">🏠</span>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-tab="list">
+      <span class="ico">🧾</span>
+      <span data-i18n="navList">Make List</span>
+      <span id="mob-list-badge" class="badge gold hidden">0</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-tab="cart">
+      <span class="ico">🛒</span>
+      <span data-i18n="navCart">Cart</span>
+      <span id="mob-cart-badge" class="badge hidden">0</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-tab="settings">
+      <span class="ico">⚙️</span>
+      <span data-i18n="navSettings">Settings</span>
+    </button>
+  </nav>
+
+  <!-- Shared Modal -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
